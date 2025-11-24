@@ -59,6 +59,22 @@ void testTree(TreeNode* root, int depth) {
                 std::cout << " #:" << token.tokenInstance << ":" << token.lineNumber;
             }
         }
+    } else if (root->label == "cond" || root->label == "loop") {
+        // For cond and loop nodes, show identifier tokens
+        for (const Token& token : root->tokens) {
+            if (token.tokenID == IDENT_TK) {
+                std::cout << " ID:" << token.tokenInstance << ":" << token.lineNumber;
+            }
+        }
+    } else if (root->label == "relational") {
+        // For relational nodes, show comparison operators and equals
+        for (const Token& token : root->tokens) {
+            if (token.tokenID == COMP_OP_TK) {
+                std::cout << " " << token.tokenInstance << ":" << token.lineNumber;
+            } else if (token.tokenID == OP_TK && token.tokenInstance == "=") {
+                std::cout << " " << token.tokenInstance << ":" << token.lineNumber;
+            }
+        }
     }
     // For other nodes, don't print tokens (keywords, operators, delimiters)
     

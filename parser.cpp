@@ -357,6 +357,7 @@ TreeNode* loop() {
     node->addChild(stat());
     
     return node;
+    
 }
 
 // <assign> -> set identifier = <exp> :
@@ -391,8 +392,6 @@ TreeNode* assign() {
 }
 
 // <relational> -> ?le | ?ge | ?lt | ?eq | = | ;
-// Note: Based on P1 tokens, we have comparison operators and '=' operator
-// The ';' in BNF seems incorrect - should probably be '=' only
 TreeNode* relational() {
     TreeNode* node = new TreeNode("relational");
     
