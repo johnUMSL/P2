@@ -391,7 +391,7 @@ TreeNode* assign() {
     return node;
 }
 
-// <relational> -> ?le | ?ge | ?lt | ?eq | = | ;
+// <relational> -> ?le | ?ge | ?lt | ?eq | = =
 TreeNode* relational() {
     TreeNode* node = new TreeNode("relational");
     
@@ -399,7 +399,13 @@ TreeNode* relational() {
         // Comparison operators: ?le, ?ge, ?lt, ?eq
         node->addToken(consume(COMP_OP_TK));
     } else if (match(OP_TK, "=")) {
-        // Equals operator
+        // Double equals operator (= =)
+        node->addToken(consume(OP_TK, "="));
+        
+        // Must be followed by another =
+        if (!match(OP_TK, "=")) {
+            parserError("'=' (double equals)", currentToken);
+        }
         node->addToken(consume(OP_TK, "="));
     } else {
         parserError("relational operator", currentToken);

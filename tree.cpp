@@ -67,7 +67,7 @@ void testTree(TreeNode* root, int depth) {
             }
         }
     } else if (root->label == "relational") {
-        // For relational nodes, show comparison operators and equals
+        // For relational nodes, show comparison operators and double equals
         for (const Token& token : root->tokens) {
             if (token.tokenID == COMP_OP_TK) {
                 std::cout << " " << token.tokenInstance << ":" << token.lineNumber;

@@ -1,9 +1,0 @@
-go
-int x1 = 0 x2 = 10 :
-{
-  loop [ x1 ?lt x2 ] {
-    set x1 = x1 + 1 :
-    output x1 ** 2 :
-  }
-}
-exit
