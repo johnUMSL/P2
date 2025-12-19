@@ -425,8 +425,8 @@ TreeNode* exp() {
     if (match(MULT_TK, "**")) {
         node->addToken(consume(MULT_TK, "**"));
         node->addChild(exp());
-    } else if (match(COMMENT_TK, "//")) {
-        node->addToken(consume(COMMENT_TK, "//"));
+    } else if (match(DIV_TK, "//")) {
+        node->addToken(consume(DIV_TK, "//"));
         node->addChild(exp());
     }
     // else just <M> (third production)

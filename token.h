@@ -12,7 +12,8 @@ enum TokenType {
     DELIM_TK,      // Delimiter
     COMP_OP_TK,    // Comparison operator (?le, ?ge, etc.)
     MULT_TK,       // ** operator
-    COMMENT_TK,    // // operator
+    DIV_TK,        // // operator
+    COMMENT_TK,    // @ comment @
     EOF_TK,        // End of file token
     ERROR_TK       // Error token
 };

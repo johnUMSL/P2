@@ -9,7 +9,7 @@
 // Token type names for display (updated to match P1 Testing document format)
 const std::string tokenNames[] = {
     "IDTk", "IntTk", "KwTk", "OpTk", "OpDelTk",
-    "OpTk", "OpTk", "CommentTk", "EOFTk", "ErrorTk"
+    "OpTk", "OpTk", "DivTk", "CommentTk", "EOFTk", "ErrorTk"
 };
 
 // Keywords array
@@ -53,27 +53,32 @@ static char getNextChar() {
 }
 
 
-// Function to skip whitespace and comments
-static void skipWhitespaceAndComments() {
-    while (true) {
-        // Skip whitespace
-        while (isspace(currentChar) && currentChar != EOF) {
-            currentChar = getNextChar();
-        }
-        
-        // Check for @ comments
-        if (currentChar == '@') {
-            currentChar = getNextChar();
-            // Skip until closing @
-            while (currentChar != '@' && currentChar != EOF) {
-                currentChar = getNextChar();
-            }
-            if (currentChar == '@') {
-                currentChar = getNextChar();
-            }
-        } else {
-            break;
-        }
+// Function to skip whitespace
+static void skipWhitespace() {
+    while (isspace(currentChar) && currentChar != EOF) {
+        currentChar = getNextChar();
+    }
+}
+
+// Function to read @ comment @
+static Token readComment() {
+    std::string tokenStr = "@";
+    int tokenLine = currentLine;
+    
+    currentChar = getNextChar(); // consume first @
+    
+    // Read until closing @
+    while (currentChar != '@' && currentChar != EOF) {
+        tokenStr += currentChar;
+        currentChar = getNextChar();
+    }
+    
+    if (currentChar == '@') {
+        tokenStr += currentChar;
+        currentChar = getNextChar();
+        return Token(COMMENT_TK, tokenStr, tokenLine);
+    } else {
+        throw std::runtime_error("LEXICAL ERROR: Unterminated comment at line " + std::to_string(tokenLine));
     }
 }
 
@@ -204,7 +209,7 @@ Token scanner(std::istream* inputStream) {
         return Token(EOF_TK, "", currentLine);
     }
     
-    skipWhitespaceAndComments();
+    skipWhitespace();
     
     if (currentChar == EOF) {
         return Token(EOF_TK, "", currentLine);
@@ -225,6 +230,10 @@ Token scanner(std::istream* inputStream) {
         // Comparison operator
         return readComparisonOperator();
     }
+    else if (currentChar == '@') {
+        // Comment
+        return readComment();
+    }
     else if (currentChar == '*') {
         // Check for ** operator
         currentChar = getNextChar();
@@ -241,7 +250,7 @@ Token scanner(std::istream* inputStream) {
         currentChar = getNextChar();
         if (currentChar == '/') {
             currentChar = getNextChar();
-            return Token(COMMENT_TK, "//", tokenLine);
+            return Token(DIV_TK, "//", tokenLine);
         } else {
             throw std::runtime_error("LEXICAL ERROR: Invalid character '/' at line " + std::to_string(tokenLine));
         }
